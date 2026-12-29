@@ -1,5 +1,4 @@
 # License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl).
-from datetime import date
 
 from odoo import _, api, fields, models, tools
 from odoo.tools.misc import DEFAULT_SERVER_DATETIME_FORMAT as DF
@@ -10,7 +9,7 @@ class HrComplaint(models.Model):
 	_inherit = "mail.thread"
 			
 	name = fields.Char("Name")
-	complaint_date = fields.Date("Date of Complaint", required=True, default=date.today())
+	complaint_date = fields.Date("Date of Complaint", required=True, default=fields.Date.context_today)
 	employee_id = fields.Many2one('hr.employee', "Employee", required=True)
 	complaint_mode = fields.Selection([
             ('0', 'Telephone'),

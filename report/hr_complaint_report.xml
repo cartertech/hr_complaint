@@ -364,7 +364,7 @@
                                             <span t-field="msg.subtype_id.name"/>
                                             <t t-foreach='msg.sudo().tracking_value_ids' t-as='value'>
                                                 <li>
-                                                    <t t-esc="value.field_desc"/>:
+                                                    <t t-esc="value.field_id.field_description if value.field_id else (value.field_info or {}).get('desc')"/>:
                                                     <span> <t t-esc="value.new_value_char"/> </span>
                                                 </li>
                                             </t>
